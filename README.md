@@ -7,10 +7,12 @@ OpenMapper is a lightweight ORM library based on JDBC that provides fast object 
 
 Core:
 - [ ] `@Transactional` support (commit/rollback, nested calls, propagation strategy)
+- [ ] Check BLOB mapping
 
 Build & DX:
 - [ ] Gradle migration (publishable artifact, consistent build)
 - [ ] Demo/test app (showcase repository + migrations + sample queries)
+- [ ] Integration Module
 
 Safety:
 - [ ] Startup model validation (fail-fast with clear errors and hints)
