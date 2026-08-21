@@ -3,6 +3,7 @@ package com.openmapper.core.environment.processors;
 import java.lang.reflect.Field;
 import java.util.Set;
 
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -18,6 +19,7 @@ import com.openmapper.core.environment.EnvironmentProcessor;
 import com.openmapper.core.environment.PackageScanner;
 
 @Component
+@RequiredArgsConstructor
 public class ModelEnvironmentProcessor implements EnvironmentProcessor {
 
     private static final Logger logger = LoggerFactory.getLogger(ModelEnvironmentProcessor.class);
@@ -26,17 +28,6 @@ public class ModelEnvironmentProcessor implements EnvironmentProcessor {
     private final OpenMapperGlobalEnvironmentVariables variables;
     private final ModelSpecificationReader modelSpecificationReader;
     private final ModelMetadataContext modelMetadataContext;
-
-    public ModelEnvironmentProcessor(
-            PackageScanner scanner,
-            OpenMapperGlobalEnvironmentVariables variables,
-            ModelSpecificationReader modelSpecificationReader,
-            ModelMetadataContext entityMetadataContext) {
-        this.scanner = scanner;
-        this.variables = variables;
-        this.modelSpecificationReader = modelSpecificationReader;
-        this.modelMetadataContext = entityMetadataContext;
-    }
 
     @Override
     public void processEnvironment() {

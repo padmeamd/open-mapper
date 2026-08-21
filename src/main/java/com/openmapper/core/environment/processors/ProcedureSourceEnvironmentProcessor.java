@@ -8,6 +8,7 @@ import com.openmapper.exceptions.fsql.InvalidDeclarationException;
 import com.openmapper.parser.SourceMapper;
 import com.openmapper.parser.model.SQLProcedure;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
 import static com.openmapper.config.OpenMapperGlobalConstants.FILE_EXTENSION;
 
 @Component
+@RequiredArgsConstructor
 public class ProcedureSourceEnvironmentProcessor implements EnvironmentProcessor {
 
     private final SourceMapper mapper;
@@ -28,19 +30,6 @@ public class ProcedureSourceEnvironmentProcessor implements EnvironmentProcessor
     private final OpenMapperGlobalEnvironmentVariables variables;
     private final OpenMapperSQLContext context;
     private final ResourceLoader resourceLoader;
-
-    public ProcedureSourceEnvironmentProcessor(
-            SourceMapper mapper,
-            FileContentReader fileContentReader,
-            OpenMapperGlobalEnvironmentVariables variables,
-            OpenMapperSQLContext context,
-            ResourceLoader resourceLoader) {
-        this.mapper = mapper;
-        this.fileContentReader = fileContentReader;
-        this.variables = variables;
-        this.context = context;
-        this.resourceLoader = resourceLoader;
-    }
 
     @Override
     public void processEnvironment() {

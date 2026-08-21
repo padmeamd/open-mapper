@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import javax.sql.DataSource;
 
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,7 @@ import com.openmapper.exceptions.internal.OptimisticLockException;
 import com.openmapper.parser.model.SQLRecord;
 
 @Component
+@RequiredArgsConstructor
 public class QueryFacadeImpl implements QueryFacade {
 
     private final OpenMapperSQLContext context;
@@ -31,21 +33,6 @@ public class QueryFacadeImpl implements QueryFacade {
 
     private static final Logger logger = LoggerFactory.getLogger(QueryFacadeImpl.class);
     private static final int OPTIMISTIC_LOCK_RETRIES_DEFAULT_COUNT = 100;
-
-    public QueryFacadeImpl(
-            OpenMapperSQLContext context,
-            InputMapper mapper,
-            QueryExecutor queryExecutor,
-            ModelPropertyExtractor modelPropertyExtractor,
-            OpenMapperGlobalEnvironmentVariables variables,
-            OpenMapperCachingFacade queryCacheFacade) {
-        this.context = context;
-        this.mapper = mapper;
-        this.queryExecutor = queryExecutor;
-        this.modelPropertyExtractor = modelPropertyExtractor;
-        this.variables = variables;
-        this.queryCacheFacade = queryCacheFacade;
-    }
 
     @Override
     public Object invokeMethodQueryWithParameters(Method method, Object[] args, DataSource dataSource) {

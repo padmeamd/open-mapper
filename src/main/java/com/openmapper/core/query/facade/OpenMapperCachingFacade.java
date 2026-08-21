@@ -3,6 +3,7 @@ package com.openmapper.core.query.facade;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import com.openmapper.annotations.Cached;
@@ -15,23 +16,13 @@ import com.openmapper.core.query.source.mapping.InputMapper;
 import com.openmapper.parser.model.SQLRecord;
 
 @Component
+@RequiredArgsConstructor
 public class OpenMapperCachingFacade {
 
     private final ModelPropertyExtractor modelPropertyExtractor;
     private final OpenMapperGlobalEnvironmentVariables variables;
     private final InputMapper mapper;
     private final QueryCache queryCache;
-
-    public OpenMapperCachingFacade(
-            ModelPropertyExtractor modelPropertyExtractor,
-            OpenMapperGlobalEnvironmentVariables variables,
-            InputMapper mapper,
-            QueryCache queryCache) {
-        this.modelPropertyExtractor = modelPropertyExtractor;
-        this.variables = variables;
-        this.mapper = mapper;
-        this.queryCache = queryCache;
-    }
 
     public QueryParameters getQuery(Method method, Object[] args, SQLRecord sqlRecord) {
 

@@ -8,6 +8,7 @@ import com.openmapper.core.proxy.InvocationProxy;
 import com.openmapper.core.proxy.QueryMappingInvocationHandler;
 import com.openmapper.core.query.facade.QueryFacade;
 
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.support.DefaultListableBeanFactory;
@@ -18,27 +19,16 @@ import java.util.Set;
 import javax.sql.DataSource;
 
 @Component
+@RequiredArgsConstructor
 public class DaoEnvironmentProcessor implements EnvironmentProcessor {
 
     private final OpenMapperGlobalEnvironmentVariables variables;
-
     private final DefaultListableBeanFactory beanFactory;
     private final QueryFacade queryFacade;
-
     private final PackageScanner scanner;
+
     private final InvocationProxy proxy = new InvocationProxy();
     private static final Logger logger = LoggerFactory.getLogger(DaoEnvironmentProcessor.class);
-
-    public DaoEnvironmentProcessor(
-            OpenMapperGlobalEnvironmentVariables variables,
-            DefaultListableBeanFactory beanFactory,
-            PackageScanner scanner,
-            QueryFacade queryFacade) {
-        this.queryFacade = queryFacade;
-        this.beanFactory = beanFactory;
-        this.scanner = scanner;
-        this.variables = variables;
-    }
 
     @Override
     public void processEnvironment() {

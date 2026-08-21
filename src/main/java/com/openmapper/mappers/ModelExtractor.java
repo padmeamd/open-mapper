@@ -17,18 +17,15 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class ModelExtractor {
 
     private final FieldValueGenerator fieldValueGenerator;
     private final ModelMetadataContext modelMetadataContext;
-
-    public ModelExtractor(FieldValueGenerator fieldValueGenerator, ModelMetadataContext modelMetadataContext) {
-        this.fieldValueGenerator = fieldValueGenerator;
-        this.modelMetadataContext = modelMetadataContext;
-    }
 
     public ModelSpecifications extractSpecification(Object entity, QuerySpecifications specifications) {
         if (entity == null) {
@@ -50,7 +47,7 @@ public class ModelExtractor {
 
             if (annotationType.equals(com.openmapper.annotations.entity.Field.class)) {
                 values.put(getFieldName(annotation, f), fieldValue);
-                
+
             } else if (annotationType.equals(Nested.class)) {
                 ModelSpecifications nestedSpec = extractSpecification(fieldValue, specifications);
                 values.putAll(nestedSpec.getParams());

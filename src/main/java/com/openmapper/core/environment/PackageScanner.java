@@ -2,6 +2,7 @@ package com.openmapper.core.environment;
 
 import com.openmapper.config.OpenMapperGlobalEnvironmentVariables;
 
+import lombok.RequiredArgsConstructor;
 import org.reflections.Reflections;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,18 +15,13 @@ import java.util.Map;
 import java.util.Set;
 
 @Component
+@RequiredArgsConstructor
 public class PackageScanner {
 
     private final OpenMapperGlobalEnvironmentVariables variables;
-
     private final ApplicationContext context;
 
     private static final Logger logger = LoggerFactory.getLogger(PackageScanner.class);
-
-    public PackageScanner(OpenMapperGlobalEnvironmentVariables variables, ApplicationContext context) {
-        this.variables = variables;
-        this.context = context;
-    }
 
     public Set<Class<?>> scanPackagesFor(String packageToScan, Class<? extends Annotation> annotation) {
         if (packageToScan == null) {

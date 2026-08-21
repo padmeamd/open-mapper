@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -14,6 +15,7 @@ import com.openmapper.parser.model.SQLRecord;
 import com.openmapper.parser.model.SQLToken;
 
 @Component
+@RequiredArgsConstructor
 public class SQLBuilder {
 
     private final InputWrapper inputWrapper;
@@ -22,11 +24,6 @@ public class SQLBuilder {
     private static final Logger logger = LoggerFactory.getLogger(SQLBuilder.class);
 
     private static final String QUERY_TRACING_PATTERN = "%s : [%s]";
-
-    public SQLBuilder(InputWrapper inputWrapper, OpenMapperGlobalEnvironmentVariables variables) {
-        this.inputWrapper = inputWrapper;
-        this.variables = variables;
-    }
 
     public String buildSql(SQLRecord entity, Map<String, Object> toReplace) {
 
@@ -58,7 +55,7 @@ public class SQLBuilder {
                 result.append(token.getData());
             }
         }
-        
+
         traceQueryBeforeSubstitution(entity.getSql(), replaced);
         return result.toString();
     }

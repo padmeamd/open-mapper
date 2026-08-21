@@ -3,6 +3,7 @@ package com.openmapper.core.common;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 
@@ -12,15 +13,11 @@ import com.openmapper.parser.SourceMapper;
 import com.openmapper.parser.model.SQLRecord;
 
 @Component
+@RequiredArgsConstructor
 public class DaoMethodFacade {
 
     private final DaoMethodContext daoMethodContext;
     private final SourceMapper mapper;
-
-    public DaoMethodFacade(DaoMethodContext daoMethodContext, SourceMapper mapper) {
-        this.daoMethodContext = daoMethodContext;
-        this.mapper = mapper;
-    }
 
     public boolean hasEmbeddedSqlProcedure(Method method){
         return daoMethodContext.hasEmbeddedSqlProcedure(method);

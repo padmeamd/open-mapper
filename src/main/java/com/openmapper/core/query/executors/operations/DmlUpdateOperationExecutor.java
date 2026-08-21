@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.Set;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import com.openmapper.core.query.common.PreparedStatementActions;
@@ -13,13 +14,10 @@ import com.openmapper.core.query.model.QuerySpecifications;
 import com.openmapper.model.operations.DmlOperation;
 
 @Component
+@RequiredArgsConstructor
 public class DmlUpdateOperationExecutor implements DatabaseOperation {
 
     private final PreparedStatementActions preparedStatementActions;
-
-    public DmlUpdateOperationExecutor(PreparedStatementActions preparedStatementActions) {
-        this.preparedStatementActions = preparedStatementActions;
-    }
 
     @Override
     public Object executeQuery(

@@ -4,6 +4,7 @@ import com.openmapper.core.query.executors.operations.DatabaseOperation;
 import com.openmapper.core.query.model.QuerySpecifications;
 import com.openmapper.exceptions.internal.QueryExecutionError;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.sql.Connection;
@@ -11,13 +12,10 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 @Component
+@RequiredArgsConstructor
 public class JdbcQueryExecutor implements QueryExecutor {
 
     private final QueryExecutionStrategy queryExecutionStrategy;
-
-    public JdbcQueryExecutor(QueryExecutionStrategy queryExecutionStrategy) {
-        this.queryExecutionStrategy = queryExecutionStrategy;
-    }
 
     @Override
     public Object execute(String query, QuerySpecifications querySpecifications) {

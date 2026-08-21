@@ -6,6 +6,7 @@ import com.openmapper.exceptions.entity.EntityMappingException;
 import com.openmapper.exceptions.entity.ObjectCreationException;
 import com.openmapper.mappers.ResultSetObjectMapper;
 import com.openmapper.mappers.ResultSetPrimitiveMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.ParameterizedType;
@@ -15,15 +16,11 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 
 @Component
+@RequiredArgsConstructor
 public class IterableResultSetHandler implements ResultSetHandler<Iterable<Object>> {
 
     private final ResultSetObjectMapper objectMapper;
     private final ResultSetPrimitiveMapper primitiveMapper;
-
-    public IterableResultSetHandler(ResultSetObjectMapper objectMapper, ResultSetPrimitiveMapper primitiveMapper) {
-        this.objectMapper = objectMapper;
-        this.primitiveMapper = primitiveMapper;
-    }
 
     @Override
     @SuppressWarnings("unchecked")

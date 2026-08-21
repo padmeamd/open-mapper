@@ -5,6 +5,7 @@ import com.openmapper.core.common.DaoMethodFacade;
 import com.openmapper.exceptions.common.FunctionNotFoundException;
 import com.openmapper.parser.model.SQLRecord;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Method;
@@ -12,15 +13,12 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
+@RequiredArgsConstructor
 public class OpenMapperSQLContext {
 
     private final Map<String, SQLRecord> context = new ConcurrentHashMap<>();
 
     private final DaoMethodFacade daoMethodFacade;
-
-    public OpenMapperSQLContext(DaoMethodFacade daoMethodFacade) {
-        this.daoMethodFacade = daoMethodFacade;
-    }
 
     public void updateContext(String name, SQLRecord entity) {
         context.put(name, entity);

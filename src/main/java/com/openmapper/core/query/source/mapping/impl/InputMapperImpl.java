@@ -5,6 +5,7 @@ import com.openmapper.config.OpenMapperGlobalEnvironmentVariables;
 import com.openmapper.core.query.source.mapping.InputMapper;
 import com.openmapper.parser.model.SQLRecord;
 
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -12,18 +13,13 @@ import org.springframework.stereotype.Component;
 import java.util.Map;
 
 @Component
+@RequiredArgsConstructor
 public class InputMapperImpl implements InputMapper {
 
     private final SQLBuilder sqlBuilder;
-
     private final OpenMapperGlobalEnvironmentVariables variables;
 
     private static final Logger logger = LoggerFactory.getLogger(InputMapperImpl.class);
-
-    public InputMapperImpl(SQLBuilder sqlBuilder, OpenMapperGlobalEnvironmentVariables variables) {
-        this.sqlBuilder = sqlBuilder;
-        this.variables = variables;
-    }
 
     @Override
     public String mapSql(SQLRecord entity, Map<String, Object> toReplace) {

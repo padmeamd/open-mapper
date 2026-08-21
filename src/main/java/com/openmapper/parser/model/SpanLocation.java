@@ -1,24 +1,16 @@
 package com.openmapper.parser.model;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+@Getter
+@RequiredArgsConstructor
 public class SpanLocation {
     private final CharLocation start;
     private final CharLocation end;
 
-    public SpanLocation(CharLocation start, CharLocation end) {
-        this.start = start;
-        this.end = end;
-    }
-
     @Override
     public String toString() {
         return start.toString() + "-" + end.toString();
-    }
-
-    public CharLocation getStart() {
-        return start;
-    }
-
-    public CharLocation getEnd() {
-        return end;
     }
 }

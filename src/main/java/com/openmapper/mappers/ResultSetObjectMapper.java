@@ -10,6 +10,7 @@ import com.openmapper.core.context.model.ModelMetadata;
 import com.openmapper.core.query.representation.DependencyGraph;
 import com.openmapper.core.query.representation.Graph;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.lang.annotation.Annotation;
@@ -24,15 +25,11 @@ import java.util.Map;
 import java.util.Set;
 
 @Component
+@RequiredArgsConstructor
 public class ResultSetObjectMapper implements ResultSetMapper {
 
     private final DependencyGraph dependencyGraph;
     private final ModelMetadataContext modelMetadataContext;
-
-    public ResultSetObjectMapper(DependencyGraph dependencyGraph, ModelMetadataContext modelMetadataContext) {
-        this.dependencyGraph = dependencyGraph;
-        this.modelMetadataContext = modelMetadataContext;
-    }
 
     @Override
     public Object extract(Type concreteType, Class<?> returnClass, Class<?> actualReturnClass, ResultSet resultSet)
@@ -149,7 +146,7 @@ public class ResultSetObjectMapper implements ResultSetMapper {
     private boolean filterAndCheckMappedFields(Map<Field, Annotation> annotatedFields, Graph graph) {
         Iterator<Map.Entry<Field, Annotation>> iterator = annotatedFields.entrySet().iterator();
         boolean shouldMap = false;
-        
+
         while (iterator.hasNext()) {
             Map.Entry<Field, Annotation> e = iterator.next();
             if (e.getValue() instanceof com.openmapper.annotations.entity.Field) {

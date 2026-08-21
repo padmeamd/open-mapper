@@ -4,6 +4,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.Set;
 
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -16,6 +17,7 @@ import com.openmapper.core.environment.EnvironmentProcessor;
 import com.openmapper.core.environment.PackageScanner;
 
 @Component
+@RequiredArgsConstructor
 public class DaoMethodEnvironmentProcessor implements EnvironmentProcessor {
 
     private static final Logger logger = LoggerFactory.getLogger(DaoMethodEnvironmentProcessor.class);
@@ -23,15 +25,6 @@ public class DaoMethodEnvironmentProcessor implements EnvironmentProcessor {
     private final PackageScanner scanner;
     private final OpenMapperGlobalEnvironmentVariables variables;
     private final DaoMethodContext daoMethodContext;
-
-    public DaoMethodEnvironmentProcessor(
-            PackageScanner scanner,
-            OpenMapperGlobalEnvironmentVariables variables,
-            DaoMethodContext daoMethodContext) {
-        this.scanner = scanner;
-        this.variables = variables;
-        this.daoMethodContext = daoMethodContext;
-    }
 
     @Override
     public void processEnvironment() {
