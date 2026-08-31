@@ -513,3 +513,6 @@ implementation 'com.openmapper:openmapper-spring-boot-starter:version'
 1) Check `Maven` installation in your system
 2) Clone repository
 3) Run command `mvn install` inside cloned project
+_______________
+EXAMPLE: https://github.com/padmeamd/open-mapper-usage
+_______________
